@@ -11,7 +11,7 @@ export const generateBirthdayStory = async (name: string, age: number): Promise<
     `;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: 'gemini-flash-latest',
       contents: prompt,
     });
 
@@ -32,7 +32,7 @@ export const generateMysteryGift = async (name: string): Promise<string> => {
     `;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: 'gemini-flash-latest',
       contents: prompt,
     });
 
