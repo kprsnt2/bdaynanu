@@ -14,6 +14,11 @@ export interface KidProgress {
   candlesBlown: boolean;
   /** The secret treasure chest has been opened this birthday. */
   surpriseOpened: boolean;
+  bestRace: number | null;
+  /** Garage Shuffle: highest level cleared. */
+  bestHideLevel: number;
+  /** Peek-a-boo / Garage Shuffle: toys found in total. */
+  hideFinds: number;
 }
 
 const EMPTY: KidProgress = {
@@ -26,6 +31,9 @@ const EMPTY: KidProgress = {
   memoryWins: 0,
   candlesBlown: false,
   surpriseOpened: false,
+  bestRace: null,
+  bestHideLevel: 0,
+  hideFinds: 0,
 };
 
 const STORAGE_PREFIX = 'bday-bash:';

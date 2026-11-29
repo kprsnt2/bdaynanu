@@ -49,6 +49,26 @@ export interface Theme {
   giftTitle: string;
   giftExamples: string[];
   offlineGifts: string[];
+  /** The racing game. */
+  racer: {
+    title: string;
+    help: string;
+    vehicle: string;
+    treats: string[];
+    bonus: string;
+    obstacles: string[];
+    ground: 'road' | 'rails';
+    groundColor: string;
+    edgeColor: string;
+    lineColor: string;
+  };
+  /** The hide-and-find game. */
+  hide: {
+    title: string;
+    help: string;
+    toys: Sticker[];
+    coverEmoji: string;
+  };
 }
 
 /** Bonus sticker that can only be found in the daily box on the birthday itself. */
@@ -131,6 +151,30 @@ const boy: Theme = {
     'A police car whose siren plays your favourite songs! 🚓🎶',
     'A golden racing car that honks a birthday song! 🏎️🎵',
   ],
+  racer: {
+    title: '🏁 Star Racer',
+    help: 'Tap the left or right side (or use the arrow keys) to switch lanes. Grab ⭐ and 🏆, dodge 🚧 and 🛢️!',
+    vehicle: '🏎️',
+    treats: ['⭐'],
+    bonus: '🏆',
+    obstacles: ['🚧', '🛢️'],
+    ground: 'road',
+    groundColor: '#475569',
+    edgeColor: '#22C55E',
+    lineColor: 'rgba(255, 255, 255, 0.85)',
+  },
+  hide: {
+    title: '🚦 Garage Shuffle',
+    help: 'Watch which garage the vehicle hides in, follow it while they shuffle, then pick the right one!',
+    toys: [
+      { id: 'fire-truck', emoji: '🚒', name: 'fire truck' },
+      { id: 'race-car', emoji: '🏎️', name: 'racing car' },
+      { id: 'bullet-train', emoji: '🚄', name: 'bullet train' },
+      { id: 'police', emoji: '🚓', name: 'police car' },
+      { id: 'steam-train', emoji: '🚂', name: 'steam train' },
+    ],
+    coverEmoji: '🏁',
+  },
 };
 
 /** Boochi — pink and cuddly: soft toys, choo-choo trains and fire trucks. */
@@ -210,6 +254,31 @@ const girl: Theme = {
     'A puppy that plays peek-a-boo and never gets tired! 🐶💕',
     'A rainbow train carriage full of cupcakes! 🚃🧁',
   ],
+  racer: {
+    title: '🚂 Teddy Train',
+    help: 'Tap the left or right side to move the train and catch the teddies!',
+    vehicle: '🚂',
+    treats: ['🧸', '🐰', '🐶', '💖'],
+    bonus: '🌈',
+    obstacles: ['🌧️'],
+    ground: 'rails',
+    groundColor: '#FCE7F3',
+    edgeColor: '#F9A8D4',
+    lineColor: '#A855F7',
+  },
+  hide: {
+    title: '🙈 Peek-a-boo!',
+    help: 'Watch where the toy hides, then tap the box to find it!',
+    toys: [
+      { id: 'teddy', emoji: '🧸', name: 'Teddy' },
+      { id: 'bunny', emoji: '🐰', name: 'Bunny' },
+      { id: 'puppy', emoji: '🐶', name: 'Puppy' },
+      { id: 'kitty', emoji: '🐱', name: 'Kitty' },
+      { id: 'panda', emoji: '🐼', name: 'Panda' },
+      { id: 'chick', emoji: '🐥', name: 'Baby Chick' },
+    ],
+    coverEmoji: '🎀',
+  },
 };
 
 export const THEMES: Record<ThemeName, Theme> = { boy, girl };

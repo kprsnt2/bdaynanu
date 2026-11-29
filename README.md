@@ -25,6 +25,13 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
 - **Stars ⭐ and levels**, with 10 level titles per theme (Little Driver → Speed Legend, Little Cuddle Bug → Queen of Cuddles) and a level-up celebration.
 - **Daily surprise box**: one per day. It gives a sticker for the 24-sticker book (the sticker's name is read aloud), bonus stars for streaks, and a secret 🎂 sticker that only appears on the birthday.
 - **Balloon popping**: +1 ⭐ each, and the rare golden balloons are worth +5.
+- **Racing game**: tap left or right (or use the arrow keys) to switch lanes.
+  - Nanu's **🏁 Star Racer**: grab ⭐ and 🏆 and dodge 🚧 and 🛢️. The road speeds up and adds obstacles over time, with 3 lives and a best score to beat.
+  - Boochi's **🚂 Teddy Train**: a slow, gentle 30-second ride catching teddies, bunnies and puppies. Rain clouds only make the train wobble.
+- **Hide-and-find game**:
+  - Boochi's **🙈 Peek-a-boo**: a soft toy hides in one of 3 boxes. Wrong boxes say "Not here!" and she keeps looking, and finding it says "Peek-a-boo! You found Teddy!" aloud.
+  - Nanu's **🚦 Garage Shuffle**: a shell game. Follow the garage hiding the vehicle while they shuffle, with more and faster swaps each level and a 4th garage from level 5.
+  - How each game plays is set by `playLevel` in [`config/kids.ts`](config/kids.ts).
 - **Memory match**: 3 pairs with big cards for toddler Boochi, 6 pairs for Nanu. Fewer moves earn more stars.
 - **Birthday mode**: confetti, a cake with one candle per year (+50 ⭐ when they're all out), and a "Happy Birthday" tune.
 - **🎤 Blow out the candles for real**: on the birthday, tap "Blow for real!" and blow at the phone. The flames bend and go out one by one while a meter shows how hard you're blowing. It only reacts to the rushing noise of a blow, so singing, talking, music and claps don't put candles out. The sound is analysed on the phone only (nothing is recorded or sent), the mic turns off once the candles are out, and tapping the flames always still works. If a real phone is too sensitive or not sensitive enough, adjust the two numbers at the top of [`utils/blow.ts`](utils/blow.ts).

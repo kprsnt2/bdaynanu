@@ -8,7 +8,9 @@ import Countdown from './components/Countdown';
 import DailySurprise from './components/DailySurprise';
 import Journey from './components/Journey';
 import MemoryGame from './components/MemoryGame';
+import HideSeekGame from './components/HideSeekGame';
 import MysteryGift from './components/MysteryGift';
+import RacerGame from './components/RacerGame';
 import SecretChest, { TREASURE_STARS } from './components/SecretChest';
 import StarBar from './components/StarBar';
 import { KIDS } from './config/kids';
@@ -62,6 +64,21 @@ const App: React.FC = () => {
   );
   const handleCandles = useCallback(
     () => update((p) => (p.candlesBlown ? p : { ...p, stars: p.stars + CANDLE_BONUS, candlesBlown: true })),
+    [update],
+  );
+  const handleRaceEnd = useCallback(
+    (score: number, stars: number) =>
+      update((p) => ({ ...p, stars: p.stars + stars, bestRace: p.bestRace === null ? score : Math.max(p.bestRace, score) })),
+    [update],
+  );
+  const handleHideFound = useCallback(
+    (stars: number, level: number) =>
+      update((p) => ({
+        ...p,
+        stars: p.stars + stars,
+        hideFinds: p.hideFinds + 1,
+        bestHideLevel: Math.max(p.bestHideLevel, level),
+      })),
     [update],
   );
   const handleTreasure = useCallback(
@@ -162,6 +179,18 @@ const App: React.FC = () => {
         <div className="w-full grid gap-6 md:grid-cols-2">
           <DailySurprise key={kid.id} theme={theme} progress={progress} update={update} now={now} isBirthday={isBirthday} />
           <MemoryGame key={kid.id} theme={theme} pairs={kid.memoryPairs} best={progress.bestMemoryMoves} onWin={handleMemoryWin} />
+        </div>
+
+        <div className="w-full grid gap-6 md:grid-cols-2">
+          <RacerGame key={`race-${kid.id}`} theme={theme} playLevel={kid.playLevel} best={progress.bestRace} onFinish={handleRaceEnd} />
+          <HideSeekGame
+            key={`hide-${kid.id}`}
+            theme={theme}
+            playLevel={kid.playLevel}
+            bestLevel={progress.bestHideLevel}
+            finds={progress.hideFinds}
+            onFound={handleHideFound}
+          />
         </div>
 
         <MysteryGift key={`gift-${kid.id}`} kid={kid} theme={theme} />

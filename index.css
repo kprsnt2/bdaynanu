@@ -234,6 +234,16 @@ body {
 }
 .font-hand { font-family: 'Patrick Hand', 'Fredoka', cursive; }
 
+/* ---------- Hide-and-find ---------- */
+@keyframes toyPop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-26px) scale(1.25); }
+  60% { transform: translateY(0) scale(0.95); }
+  80% { transform: translateY(-8px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+.toy-pop { animation: toyPop 0.8s ease-out; }
+
 /* ---------- Story box scrollbar ---------- */
 .story-scroll::-webkit-scrollbar { width: 8px; }
 .story-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
