@@ -8,6 +8,8 @@ import Countdown from './components/Countdown';
 import DailySurprise from './components/DailySurprise';
 import Journey from './components/Journey';
 import MemoryGame from './components/MemoryGame';
+import ColoringBook from './components/ColoringBook';
+import FireRescueGame from './components/FireRescueGame';
 import HideSeekGame from './components/HideSeekGame';
 import MysteryGift from './components/MysteryGift';
 import RacerGame from './components/RacerGame';
@@ -78,6 +80,16 @@ const App: React.FC = () => {
         stars: p.stars + stars,
         hideFinds: p.hideFinds + 1,
         bestHideLevel: Math.max(p.bestHideLevel, level),
+      })),
+    [update],
+  );
+  const handleFireEnd = useCallback(
+    (firesOut: number, stars: number, won: boolean) =>
+      update((p) => ({
+        ...p,
+        stars: p.stars + stars,
+        bestFire: p.bestFire === null ? firesOut : Math.max(p.bestFire, firesOut),
+        fireWins: p.fireWins + (won ? 1 : 0),
       })),
     [update],
   );
@@ -190,6 +202,26 @@ const App: React.FC = () => {
             bestLevel={progress.bestHideLevel}
             finds={progress.hideFinds}
             onFound={handleHideFound}
+          />
+        </div>
+
+        <div className="w-full grid gap-6 md:grid-cols-2">
+          <FireRescueGame
+            key={`fire-${kid.id}`}
+            theme={theme}
+            playLevel={kid.playLevel}
+            best={progress.bestFire}
+            wins={progress.fireWins}
+            onFinish={handleFireEnd}
+          />
+          <ColoringBook
+            key={`color-${kid.id}`}
+            theme={theme}
+            kidName={kid.name}
+            age={turningAge}
+            coloring={progress.coloring}
+            done={progress.coloringDone}
+            update={update}
           />
         </div>
 

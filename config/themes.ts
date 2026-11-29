@@ -70,6 +70,14 @@ export interface Theme {
     toys: Sticker[];
     coverEmoji: string;
   };
+  /** The fire truck game. */
+  fire: {
+    title: string;
+    help: string;
+    buildings: string[];
+  };
+  /** Colouring book pictures, by id (see config/coloring.ts). */
+  coloringPictures: string[];
 }
 
 /** Bonus sticker that can only be found in the daily box on the birthday itself. */
@@ -176,6 +184,12 @@ const boy: Theme = {
     ],
     coverEmoji: '🏁',
   },
+  fire: {
+    title: '🚒 Fire Rescue',
+    help: 'Tap a burning building to spray it. Big fires need more sprays, and fires left too long spread! Tap the 🚰 hydrant to refill your tank. Don\'t let 4 burn at once!',
+    buildings: ['🏠', '🏢', '🏫', '🏪', '🏥', '🏦'],
+  },
+  coloringPictures: ['race-car', 'fire-truck', 'train', 'cake'],
 };
 
 /** Boochi — pink and cuddly: soft toys, choo-choo trains and fire trucks. */
@@ -280,6 +294,12 @@ const girl: Theme = {
     ],
     coverEmoji: '🎀',
   },
+  fire: {
+    title: '🚒 Fire Truck Rescue',
+    help: 'Nee-naw! Tap the house with the fire to spray water on it!',
+    buildings: ['🏠', '🏡', '🏰'],
+  },
+  coloringPictures: ['teddy', 'cake', 'train', 'fire-truck'],
 };
 
 export const THEMES: Record<ThemeName, Theme> = { boy, girl };

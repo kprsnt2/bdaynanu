@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 import type { Theme } from '../config/themes';
 import { fireConfetti, launchFireworks } from '../utils/confetti';
 import type { KidStatus } from '../utils/dates';
-import { sfx } from '../utils/sound';
-import { say } from '../utils/speech';
+import { isMuted, sfx } from '../utils/sound';
+import { primeSpeech, say, stopSpeaking } from '../utils/speech';
 import Card from './Card';
 
 interface Props {
@@ -101,9 +101,55 @@ const SecretChest: React.FC<Props> = ({ status, theme, opened, onOpen }) => {
   }, []);
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
-  const { from, photo } = kid.surprise;
+  const { from, photo, voice } = kid.surprise;
   const letter = fillIn(kid.surprise.message, kid.name, turningAge);
   const readLetter = (force = false) => say(`Dear ${kid.name}. ${letter} With all our love, ${from}.`, force);
+
+  // Amma & Nanna's recorded message, if there is one. Without it, the letter is read aloud.
+  const recording = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (!voice) return;
+    const audio = new Audio(voice);
+    audio.preload = 'auto';
+    recording.current = audio;
+    return () => {
+      audio.pause();
+      recording.current = null;
+    };
+  }, [voice]);
+
+  /** Plays the recording (or reads the letter). `force` = a tap asked for it, so ignore mute. */
+  const playMessage = (force = false) => {
+    const audio = recording.current;
+    if (!audio || audio.error) {
+      readLetter(force);
+      return;
+    }
+    if (!force && isMuted()) return;
+    stopSpeaking();
+    audio.currentTime = 0;
+    audio.play().catch(() => readLetter(force));
+  };
+
+  /** Phones only play sound a tap started: warm it up during the key tap, for after the fireworks. */
+  const primeMessage = () => {
+    const audio = recording.current;
+    if (!audio) {
+      primeSpeech();
+      return;
+    }
+    audio.muted = true;
+    audio
+      .play()
+      .then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        audio.muted = false;
+      });
+  };
   const sleepsText = `${sleeps} more ${sleeps === 1 ? 'sleep' : 'sleeps'}`;
 
   const tapLocked = () => {
@@ -129,6 +175,7 @@ const SecretChest: React.FC<Props> = ({ status, theme, opened, onOpen }) => {
     if (phase !== 'ready') return;
     setPhase('unlocking');
     sfx.unlock();
+    primeMessage();
     later(() => {
       sfx.chime();
       fireworksShow(() => {
@@ -138,7 +185,7 @@ const SecretChest: React.FC<Props> = ({ status, theme, opened, onOpen }) => {
           setBonus(true);
           onOpen();
         }
-        later(() => readLetter(), 800);
+        later(() => playMessage(), 800);
       });
     }, 900);
   };
@@ -228,10 +275,10 @@ const SecretChest: React.FC<Props> = ({ status, theme, opened, onOpen }) => {
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
               type="button"
-              onClick={() => readLetter(true)}
+              onClick={() => playMessage(true)}
               className={`px-6 py-3 rounded-full font-bold text-white text-lg shadow-lg active:scale-95 ${theme.button}`}
             >
-              🔊 Read it to me
+              {voice ? `▶ Hear ${from}` : '🔊 Read it to me'}
             </button>
             <button
               type="button"

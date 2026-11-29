@@ -19,6 +19,14 @@ export interface KidProgress {
   bestHideLevel: number;
   /** Peek-a-boo / Garage Shuffle: toys found in total. */
   hideFinds: number;
+  /** Fire Rescue: most fires put out in one game (big kids). */
+  bestFire: number | null;
+  /** Fire Rescue: games won (all fires out / survived). */
+  fireWins: number;
+  /** Colouring book: picture id → region id → colour. */
+  coloring: Record<string, Record<string, string>>;
+  /** Colouring book: pictures fully coloured (stars already given). */
+  coloringDone: string[];
 }
 
 const EMPTY: KidProgress = {
@@ -34,6 +42,10 @@ const EMPTY: KidProgress = {
   bestRace: null,
   bestHideLevel: 0,
   hideFinds: 0,
+  bestFire: null,
+  fireWins: 0,
+  coloring: {},
+  coloringDone: [],
 };
 
 const STORAGE_PREFIX = 'bday-bash:';

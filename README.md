@@ -32,6 +32,13 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
   - Boochi's **🙈 Peek-a-boo**: a soft toy hides in one of 3 boxes and the boxes swap slowly (1 swap at first, up to 3 as she plays). Wrong boxes say "Not here!" and she keeps looking, and finding it says "Peek-a-boo! You found Teddy!" aloud.
   - Nanu's **🚦 Garage Shuffle**: a shell game. Follow the garage hiding the vehicle while they shuffle, with more and faster swaps each level and a 4th garage from level 5.
   - How each game plays is set by `playLevel` in [`config/kids.ts`](config/kids.ts).
+- **🚒 Fire Rescue**: tap burning buildings to spray water from the fire truck.
+  - Boochi: one fire at a time, one tap puts it out, with a siren and cheers. Putting out 8 saves the town.
+  - Nanu: 60 seconds of faster fires that grow (big ones need more sprays) and spread if left too long, a water tank to refill at the 🚰 hydrant, and game over if 4 burn at once.
+- **🖍️ Colouring book**: tap-to-fill pictures (teddy, cake, train and fire truck for Boochi; racing car with Nanu's age on it, fire truck, train and cake for Nanu), plus a 🌈 surprise-colour brush.
+  - Colours are saved, and finishing a picture gives +10 ⭐.
+  - "Save picture" shares the image on phones (e.g. to WhatsApp) or downloads it, signed "Coloured by …".
+  - The pictures are simple shapes in [`config/coloring.ts`](config/coloring.ts).
 - **Memory match**: 3 pairs with big cards for toddler Boochi, 6 pairs for Nanu. Fewer moves earn more stars.
 - **Birthday mode**: confetti, a cake with one candle per year (+50 ⭐ when they're all out), and a "Happy Birthday" tune.
 - **🎤 Blow out the candles for real**: on the birthday, tap "Blow for real!" and blow at the phone. The flames bend and go out one by one while a meter shows how hard you're blowing. It only reacts to the rushing noise of a blow, so singing, talking, music and claps don't put candles out. The sound is analysed on the phone only (nothing is recorded or sent), the mic turns off once the candles are out, and tapping the flames always still works. If a real phone is too sensitive or not sensitive enough, adjust the two numbers at the top of [`utils/blow.ts`](utils/blow.ts).
@@ -40,7 +47,9 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
 
 ## Customize
 
-Edit [`config/kids.ts`](config/kids.ts) to change names, birthdays, birth years, what each kid loves, the memory game size, and the **secret letter** in each kid's `surprise` (`{name}` and `{age}` fill in automatically). To add a photo to the letter, put it in a `public/` folder (for example `public/photos/boochi.jpg`) and set `photo: '/photos/boochi.jpg'`. Colours, stickers and level names are in [`config/themes.ts`](config/themes.ts).
+Edit [`config/kids.ts`](config/kids.ts) to change names, birthdays, birth years, what each kid loves, the memory game size, and the **secret letter** in each kid's `surprise` (`{name}` and `{age}` fill in automatically). To add a photo to the letter, put it in a `public/` folder (for example `public/photos/boochi.jpg`) and set `photo: '/photos/boochi.jpg'`.
+
+**🎙️ Your own voices in the treasure chest:** record a message on your phone (a Voice Memo `.m4a` or an `.mp3`), put it in `public/voices/` (for example `public/voices/boochi.m4a`), and set `voice: '/voices/boochi.m4a'` in that kid's `surprise`. It plays when the chest opens, and again from the "▶ Hear Amma & Nanna" button. If the file can't be played, the letter is read aloud by the computer voice instead. Colours, stickers and level names are in [`config/themes.ts`](config/themes.ts).
 
 ## Preview any date
 
