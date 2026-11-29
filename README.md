@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 🎂 Birthday Bash — Nanu & Boochi
 
-# Run and deploy your AI Studio app
+A gamified birthday countdown that always shows **whichever kid's birthday is next**:
 
-This contains everything you need to run your app locally.
+| Dates | Page shows |
+| --- | --- |
+| Mar 26 → Dec 21 | 🧸 **Boochi** (girl theme: pinks, teddy bears and soft toys, a choo-choo train ride to the castle) |
+| Dec 22 | 🎉 Boochi's birthday party screen, all day |
+| Dec 23 → Mar 24 | 🏎️ **Nanu** (boy theme: blues, racing cars, bullet trains and fire trucks, a race to the finish flag) |
+| Mar 25 | 🎉 Nanu's birthday party screen, all day |
 
-View your app in AI Studio: https://ai.studio/apps/drive/1XzZuoe-d47JkvVjHnUUXz_3DIBHngfBC
+It switches by itself at midnight. Tap the kid chips at the top to peek at the other kid's page.
 
-## Run Locally
+## What's in it
 
-**Prerequisites:**  Node.js
+- **Countdown** with "sleeps to go", hype messages, and a journey track from last birthday to the next one.
+- **Milestone badges** that unlock at 100 / 50 / 30 / 14 / 7 / 1 days to go.
+- **Stars ⭐ and levels**, with 10 level titles per theme (Little Driver → Speed Legend, Little Cuddle Bug → Queen of Cuddles) and a level-up celebration.
+- **Daily surprise box**: one per day. It gives a sticker for the 24-sticker book (the sticker's name is read aloud), bonus stars for streaks, and a secret 🎂 sticker that only appears on the birthday.
+- **Balloon popping**: +1 ⭐ each, and the rare golden balloons are worth +5.
+- **Memory match**: 3 pairs with big cards for toddler Boochi, 6 pairs for Nanu. Fewer moves earn more stars.
+- **Birthday mode**: confetti, a cake with one candle per year to tap out (+50 ⭐), and a "Happy Birthday" tune.
+- **Mystery gift and birthday story**: written by Gemini when an API key is set, with built-in ones otherwise. Stories can be read aloud.
+- Synthesized sound effects with a mute button. Progress is saved per kid per birthday in the browser.
 
+## Customize
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Edit [`config/kids.ts`](config/kids.ts) to change names, birthdays, birth years, what each kid loves, and the memory game size. Colours, stickers and level names are in [`config/themes.ts`](config/themes.ts).
+
+## Preview any date
+
+Add `?date=` to the URL to test without waiting:
+
+- `?date=2026-12-22` shows Boochi's birthday party
+- `?date=2026-12-23` shows Nanu's countdown
+- `?date=2026-12-21T23:59:50` lets you watch the midnight switch
+
+## Run locally
+
+**Prerequisites:** Node.js
+
+1. `npm install`
+2. Optional: put `GEMINI_API_KEY=...` (or `API_KEY=...`) in `.env.local` for AI stories and gifts.
+3. `npm run dev`

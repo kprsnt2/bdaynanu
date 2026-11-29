@@ -1,50 +1,66 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import type { Theme } from '../config/themes';
 import { TimeLeft } from '../types';
 
 interface CountdownProps {
   targetDate: Date;
+  now: Date;
+  sleeps: number;
+  theme: Theme;
 }
 
-const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
-  const calculateTimeLeft = (): TimeLeft => {
-    const difference = +targetDate - +new Date();
-    
-    if (difference > 0) {
-      return {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
-    }
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+const timeLeft = (target: Date, now: Date): TimeLeft => {
+  const diff = Math.max(0, target.getTime() - now.getTime());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / 1000 / 60) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
   };
+};
 
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
+const hypeMessage = (sleeps: number): string => {
+  if (sleeps <= 1) return 'TOMORROW IS THE BIG DAY!!! 🎉';
+  if (sleeps <= 7) return "It's THIS WEEK!!! 🤩";
+  if (sleeps <= 14) return 'Only two weeks to go! 🎈';
+  if (sleeps <= 31) return 'Less than a month! 🥳';
+  if (sleeps <= 100) return 'Getting closer every day! ⭐';
+  return 'A long way to go — open your surprise box every day! 🗺️';
+};
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
+const Countdown: React.FC<CountdownProps> = ({ targetDate, now, sleeps, theme }) => {
+  const t = timeLeft(targetDate, now);
 
-    return () => clearInterval(timer);
-  }, [targetDate]);
-
-  const TimeUnit = ({ value, label }: { value: number; label: string }) => (
-    <div className="flex flex-col items-center mx-2 sm:mx-4">
-      <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 sm:p-6 w-20 sm:w-28 flex items-center justify-center border-b-4 border-blue-400">
-        <span className="text-3xl sm:text-5xl font-bold text-blue-600">{value < 10 ? `0${value}` : value}</span>
-      </div>
-      <span className="text-white font-bold mt-2 text-sm sm:text-lg uppercase tracking-wider shadow-black drop-shadow-md">{label}</span>
-    </div>
-  );
+  const units: Array<[number, string]> = [
+    [t.days, 'Days'],
+    [t.hours, 'Hours'],
+    [t.minutes, 'Mins'],
+    [t.seconds, 'Secs'],
+  ];
 
   return (
-    <div className="flex flex-wrap justify-center items-center mt-8">
-      <TimeUnit value={timeLeft.days} label="Days" />
-      <TimeUnit value={timeLeft.hours} label="Hours" />
-      <TimeUnit value={timeLeft.minutes} label="Mins" />
-      <TimeUnit value={timeLeft.seconds} label="Secs" />
+    <div className="text-center">
+      <h2 className={`text-2xl sm:text-3xl font-bold uppercase tracking-widest ${theme.heading}`}>Time Until Party</h2>
+
+      <div className="flex justify-center gap-2 sm:gap-4 mt-5" role="timer" aria-live="off">
+        {units.map(([value, label]) => (
+          <div key={label} className="flex flex-col items-center">
+            <div
+              className={`bg-white rounded-2xl shadow-lg w-[4.25rem] h-[4.75rem] sm:w-28 sm:h-28 flex items-center justify-center border-b-4 ${theme.digitBorder}`}
+            >
+              <span key={value} className={`tick-pop text-3xl sm:text-5xl font-bold tabular-nums ${theme.digitText}`}>
+                {String(value).padStart(2, '0')}
+              </span>
+            </div>
+            <span className={`mt-2 text-xs sm:text-base font-bold uppercase tracking-wider ${theme.mutedText}`}>{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <p className={`mt-5 text-2xl sm:text-3xl font-bold ${theme.accentText}`}>
+        🌙 {sleeps} {sleeps === 1 ? 'sleep' : 'sleeps'} to go!
+      </p>
+      <p className={`mt-1 text-base sm:text-lg font-semibold ${theme.mutedText}`}>{hypeMessage(sleeps)}</p>
     </div>
   );
 };

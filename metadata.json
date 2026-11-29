@@ -1,5 +1,5 @@
 {
   "name": "Birthday Bash Countdown",
-  "description": "A fun, interactive birthday countdown with poppable balloons and AI-generated birthday stories for the big day!",
+  "description": "A gamified birthday countdown for Nanu and Boochi that switches to whoever's birthday is next: daily sticker surprises, stars and levels, balloon popping, memory match, a blow-out-the-candles cake, and AI birthday stories.",
   "requestFramePermissions": []
 }
