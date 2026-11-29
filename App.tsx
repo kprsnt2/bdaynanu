@@ -7,7 +7,6 @@ import Card from './components/Card';
 import Countdown from './components/Countdown';
 import DailySurprise from './components/DailySurprise';
 import Journey from './components/Journey';
-import KidSwitcher from './components/KidSwitcher';
 import MemoryGame from './components/MemoryGame';
 import MysteryGift from './components/MysteryGift';
 import StarBar from './components/StarBar';
@@ -16,6 +15,7 @@ import { THEMES } from './config/themes';
 import { useKidProgress } from './hooks/useKidProgress';
 import { useNow } from './hooks/useNow';
 import { isTimeTravel } from './utils/clock';
+import { kidFromUrl } from './utils/route';
 import { formatBirthday, getStatuses, startOfDay } from './utils/dates';
 import { isMuted, setMuted } from './utils/sound';
 
@@ -36,9 +36,9 @@ const App: React.FC = () => {
   // Recomputed once per day — at midnight the page switches to the next kid on its own.
   const statuses = useMemo(() => getStatuses(KIDS, new Date(dayStart)), [dayStart]);
 
-  const [pickedId, setPickedId] = useState<string | null>(null);
-  const autoStatus = statuses[0];
-  const status = statuses.find((s) => s.kid.id === pickedId) ?? autoStatus;
+  // `/nanu` or `/boochi` always shows that kid; any other address follows the next birthday.
+  const [pinnedId] = useState(() => kidFromUrl(KIDS));
+  const status = statuses.find((s) => s.kid.id === pinnedId) ?? statuses[0];
   const { kid, isBirthdayToday: isBirthday, turningAge } = status;
   const theme = THEMES[kid.theme];
 
@@ -89,8 +89,7 @@ const App: React.FC = () => {
           </div>
         )}
 
-        <div className="w-full flex flex-wrap items-center justify-center sm:justify-between gap-3">
-          <KidSwitcher statuses={statuses} activeId={kid.id} autoId={autoStatus.kid.id} onSelect={setPickedId} />
+        <div className="w-full flex justify-center sm:justify-end">
           <StarBar stars={progress.stars} theme={theme} seasonKey={status.seasonKey} muted={muted} onToggleMute={toggleMute} />
         </div>
 

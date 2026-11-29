@@ -9,7 +9,13 @@ A gamified birthday countdown that always shows **whichever kid's birthday is ne
 | Dec 23 → Mar 24 | 🏎️ **Nanu** (boy theme: blues, racing cars, bullet trains and fire trucks, a race to the finish flag) |
 | Mar 25 | 🎉 Nanu's birthday party screen, all day |
 
-It switches by itself at midnight. Tap the kid chips at the top to peek at the other kid's page.
+It switches by itself at midnight. To open one kid's page any time, add their name to the address:
+
+- `/` shows whoever's birthday is next
+- `/nanu` always shows Nanu's page
+- `/boochi` always shows Boochi's page
+
+These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel.json).
 
 ## What's in it
 

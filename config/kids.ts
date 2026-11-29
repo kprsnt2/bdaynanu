@@ -27,7 +27,7 @@ export const KIDS: Kid[] = [
   {
     id: 'boochi',
     name: 'Boochi',
-    title: 'Princess Boochi',
+    title: 'Cute Boochi',
     theme: 'girl',
     birthMonth: 12,
     birthDay: 22,
