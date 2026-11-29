@@ -53,7 +53,8 @@ export interface Theme {
   racer: {
     title: string;
     help: string;
-    vehicle: string;
+    /** The player's vehicle, drawn top-down (see utils/sprites.ts). */
+    sprite: 'race-car' | 'train';
     treats: string[];
     bonus: string;
     obstacles: string[];
@@ -154,7 +155,7 @@ const boy: Theme = {
   racer: {
     title: '🏁 Star Racer',
     help: 'Tap the left or right side (or use the arrow keys) to switch lanes. Grab ⭐ and 🏆, dodge 🚧 and 🛢️!',
-    vehicle: '🏎️',
+    sprite: 'race-car',
     treats: ['⭐'],
     bonus: '🏆',
     obstacles: ['🚧', '🛢️'],
@@ -257,7 +258,7 @@ const girl: Theme = {
   racer: {
     title: '🚂 Teddy Train',
     help: 'Tap the left or right side to move the train and catch the teddies!',
-    vehicle: '🚂',
+    sprite: 'train',
     treats: ['🧸', '🐰', '🐶', '💖'],
     bonus: '🌈',
     obstacles: ['🌧️'],

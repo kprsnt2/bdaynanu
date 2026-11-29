@@ -37,9 +37,16 @@ const shuffleFor = (level: number) => ({
   ms: Math.max(220, 650 - level * 50),
 });
 
+/** Toddlers: slow, gentle swaps — one at first, then up to three as they get the hang of it. */
+const toddlerShuffle = (round: number) => ({
+  count: 3,
+  swaps: Math.min(3, 1 + Math.floor((round - 1) / 3)),
+  ms: 950,
+});
+
 /**
- * Toddlers: a toy hides in a box and they tap to find it (wrong boxes just say "not here").
- * Big kids: a shell game — follow the right garage while they shuffle, faster every level.
+ * Toddlers: a toy hides in a box, the boxes swap slowly, and they tap to find it (wrong boxes
+ * just say "not here"). Big kids: a shell game that gets faster and trickier every level.
  */
 const HideSeekGame: React.FC<Props> = ({ theme, playLevel, bestLevel, finds, onFound }) => {
   const toddler = playLevel === 'toddler';
@@ -50,6 +57,10 @@ const HideSeekGame: React.FC<Props> = ({ theme, playLevel, bestLevel, finds, onF
   const [toy, setToy] = useState<Sticker>(() => pick(theme.hide.toys));
   const [swapMs, setSwapMs] = useState(500);
   const [message, setMessage] = useState('');
+  /** The two boxes swapping right now: one hops over the top, the other ducks under. */
+  const [moving, setMoving] = useState<{ key: number; up: number; down: number } | null>(null);
+  const cupsRef = useRef(cups);
+  const rounds = useRef(0);
   const timers = useRef<number[]>([]);
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   const clearTimers = () => {
@@ -60,14 +71,17 @@ const HideSeekGame: React.FC<Props> = ({ theme, playLevel, bestLevel, finds, onF
 
   const startRound = (roundLevel: number) => {
     clearTimers();
-    const { count, swaps, ms } = toddler ? { count: 3, swaps: 0, ms: 0 } : shuffleFor(roundLevel);
+    rounds.current += 1;
+    const { count, swaps, ms } = toddler ? toddlerShuffle(rounds.current) : shuffleFor(roundLevel);
     const fresh = makeCups(count);
     // A different toy every round.
     const nextToy = pick(theme.hide.toys.filter((t) => t.id !== toy.id));
+    cupsRef.current = fresh;
     setLevel(roundLevel);
     setCups(fresh);
     setToy(nextToy);
     setSwapMs(ms);
+    setMoving(null);
     setMessage(toddler ? `Look! ${nextToy.name} is hiding…` : `Watch the ${nextToy.name}!`);
     // Show where the toy is, then close the lids.
     setOpen(new Set(fresh.filter((c) => c.hasToy).map((c) => c.id)));
@@ -77,30 +91,28 @@ const HideSeekGame: React.FC<Props> = ({ theme, playLevel, bestLevel, finds, onF
     later(() => {
       setOpen(new Set());
       sfx.swoosh();
-      if (toddler) {
-        later(() => {
-          setPhase('guess');
-          setMessage(`Where is ${nextToy.name}? Tap a box!`);
-          say(`Where is ${nextToy.name}?`);
-        }, 500);
-        return;
-      }
       setPhase('shuffling');
-      setMessage('Shuffling… keep your eyes on it! 👀');
+      setMessage(toddler ? `Watch ${nextToy.name}… where is it going? 👀` : 'Shuffling… keep your eyes on it! 👀');
       for (let k = 0; k < swaps; k++) {
         later(() => {
+          const a = Math.floor(Math.random() * count);
+          let b = Math.floor(Math.random() * (count - 1));
+          if (b >= a) b++;
+          const prev = cupsRef.current;
+          const up = prev.find((c) => c.slot === a)?.id ?? -1;
+          const down = prev.find((c) => c.slot === b)?.id ?? -1;
+          const next = prev.map((c) => (c.slot === a ? { ...c, slot: b } : c.slot === b ? { ...c, slot: a } : c));
+          cupsRef.current = next;
+          setCups(next);
+          setMoving({ key: rounds.current * 100 + k, up, down });
           sfx.swoosh();
-          setCups((prev) => {
-            const a = Math.floor(Math.random() * count);
-            let b = Math.floor(Math.random() * (count - 1));
-            if (b >= a) b++;
-            return prev.map((c) => (c.slot === a ? { ...c, slot: b } : c.slot === b ? { ...c, slot: a } : c));
-          });
         }, 600 + k * (ms + 80));
       }
       later(() => {
+        setMoving(null);
         setPhase('guess');
-        setMessage(`Which garage has the ${nextToy.name}?`);
+        setMessage(toddler ? `Where is ${nextToy.name}? Tap a box!` : `Which garage has the ${nextToy.name}?`);
+        if (toddler) say(`Where is ${nextToy.name}?`);
       }, 600 + swaps * (ms + 80) + 150);
     }, toddler ? 1600 : 1300);
   };
@@ -174,26 +186,42 @@ const HideSeekGame: React.FC<Props> = ({ theme, playLevel, bestLevel, finds, onF
               style={{
                 left: `${((cup.slot + 0.5) / count) * 100}%`,
                 transition: `left ${swapMs}ms ease-in-out`,
-                zIndex: isOpen ? 1 : 2,
+                zIndex: moving?.up === cup.id ? 3 : isOpen ? 1 : 2,
               }}
-              aria-label={isOpen ? (cup.hasToy ? `Found the ${toy.name}` : 'Empty') : `Box ${cup.slot + 1}`}
+              aria-label={
+                isOpen
+                  ? cup.hasToy
+                    ? phase === 'showing'
+                      ? `The ${toy.name} is in here`
+                      : `Found the ${toy.name}`
+                    : 'Empty'
+                  : `Box ${cup.slot + 1}`
+              }
             >
-              {/* What's underneath */}
-              <span className="absolute bottom-1 inset-x-0 text-5xl">
-                {cup.hasToy ? (
-                  <span className={`inline-block ${isOpen && (phase === 'found' || phase === 'missed') ? 'toy-pop' : ''}`}>
-                    {toy.emoji}
-                  </span>
-                ) : isOpen ? (
-                  <span className="text-3xl opacity-50">💨</span>
-                ) : null}
-              </span>
-              {/* The lid / garage door */}
               <span
-                className={`absolute bottom-0 inset-x-0 h-28 rounded-t-[2rem] rounded-b-lg shadow-lg border-b-4 border-black/15 flex items-center justify-center text-3xl transition-transform duration-500 ${theme.button}`}
-                style={{ transform: isOpen ? 'translateY(-72%)' : 'translateY(0)' }}
+                key={moving && (moving.up === cup.id || moving.down === cup.id) ? moving.key : 'still'}
+                className={`absolute inset-0 ${
+                  moving?.up === cup.id ? 'swap-arc-up' : moving?.down === cup.id ? 'swap-arc-down' : ''
+                }`}
+                style={{ animationDuration: `${swapMs}ms` }}
               >
-                {theme.hide.coverEmoji}
+                {/* What's underneath */}
+                <span className="absolute bottom-1 inset-x-0 text-5xl">
+                  {cup.hasToy ? (
+                    <span className={`inline-block ${isOpen && (phase === 'found' || phase === 'missed') ? 'toy-pop' : ''}`}>
+                      {toy.emoji}
+                    </span>
+                  ) : isOpen ? (
+                    <span className="text-3xl opacity-50">💨</span>
+                  ) : null}
+                </span>
+                {/* The lid / garage door */}
+                <span
+                  className={`absolute bottom-0 inset-x-0 h-28 rounded-t-[2rem] rounded-b-lg shadow-lg border-b-4 border-black/15 flex items-center justify-center text-3xl transition-transform duration-500 ${theme.button}`}
+                  style={{ transform: isOpen ? 'translateY(-72%)' : 'translateY(0)' }}
+                >
+                  {theme.hide.coverEmoji}
+                </span>
               </span>
             </button>
           );
