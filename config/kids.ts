@@ -48,7 +48,7 @@ export const KIDS: Kid[] = [
         'You fill our home with giggles, big cuddles and choo-choo trains. ' +
         'Thank you for being the sweetest, cuddliest girl in the whole wide world.\n\n' +
         'We love you to the moon and back — and all the way around again! 🚂💖',
-      from: 'Mom & Dad',
+      from: 'Amma & Nanna',
     },
   },
   {
@@ -67,7 +67,7 @@ export const KIDS: Kid[] = [
         'You are brave, kind, clever and super fast — just like your favourite racing cars and bullet trains. ' +
         'Every day with you is an adventure.\n\n' +
         'Keep dreaming big, keep zooming ahead, and never forget how much we love you! 🏎️💙',
-      from: 'Mom & Dad',
+      from: 'Amma & Nanna',
     },
   },
 ];
