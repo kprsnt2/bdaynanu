@@ -17,6 +17,11 @@ export interface Kid {
   loves: string;
   /** Memory Match size: 3 pairs suits toddlers, 6 pairs for bigger kids. */
   memoryPairs: number;
+  /**
+   * How the racing and hide-and-find games play. 'toddler': gentle and slow, no losing, no shuffling.
+   * 'big kid': speeds up, 3 lives, shuffling that gets harder every level.
+   */
+  playLevel: 'toddler' | 'big kid';
   /** The secret treasure chest: locked until the birthday, then it opens with fireworks to show this letter. */
   surprise: {
     /** {name} and {age} are filled in automatically, so the letter stays right every year. */
@@ -42,6 +47,7 @@ export const KIDS: Kid[] = [
     birthYear: 2023,
     loves: 'fire trucks, choo-choo trains, and soft cuddly toys like teddy bears and bunnies',
     memoryPairs: 3,
+    playLevel: 'toddler',
     surprise: {
       message:
         'Happy birthday, our little sunshine! 🌞 You are {age} today! 🎉\n\n' +
@@ -61,6 +67,7 @@ export const KIDS: Kid[] = [
     birthYear: 2019,
     loves: 'cars, racing cars, trains, bullet trains and fire trucks',
     memoryPairs: 6,
+    playLevel: 'big kid',
     surprise: {
       message:
         'Happy birthday, champion! 🏆 You are {age} today! 🎉\n\n' +
