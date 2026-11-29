@@ -68,7 +68,35 @@ export const sfx = {
   levelUp: () => arpeggio([392, 523, 659, 784, 1047, 1319], 0.08, 0.3, { type: 'square', volume: 0.07 }),
   puff: () => play((ac, t) => note(ac, 420, t, 0.3, { slideTo: 90, volume: 0.15 })),
   shake: () => arpeggio([300, 340, 300, 340], 0.12, 0.1, { type: 'triangle', volume: 0.1 }),
+  knock: () => arpeggio([170, 150], 0.14, 0.09, { type: 'triangle', volume: 0.3 }),
+  unlock: () => arpeggio([1400, 900, 1800], 0.09, 0.06, { type: 'square', volume: 0.07 }),
+  whistle: () => play((ac, t) => note(ac, 500, t, 0.7, { slideTo: 1500, volume: 0.03 })),
+  boom: () =>
+    play((ac, t) => {
+      const src = ac.createBufferSource();
+      src.buffer = noiseBuffer(ac);
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 900;
+      const gain = ac.createGain();
+      gain.gain.value = 0.45;
+      src.connect(filter).connect(gain).connect(ac.destination);
+      src.start(t);
+      note(ac, 110, t, 0.4, { slideTo: 40, volume: 0.3 });
+    }),
 };
+
+let noise: AudioBuffer | null = null;
+
+/** Half a second of fading white noise — the crackle in a firework boom. */
+function noiseBuffer(ac: AudioContext): AudioBuffer {
+  if (noise && noise.sampleRate === ac.sampleRate) return noise;
+  const length = Math.floor(ac.sampleRate * 0.6);
+  noise = ac.createBuffer(1, length, ac.sampleRate);
+  const data = noise.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3);
+  return noise;
+}
 
 let songEndsAt = 0;
 

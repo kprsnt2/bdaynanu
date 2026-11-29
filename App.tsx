@@ -9,6 +9,7 @@ import DailySurprise from './components/DailySurprise';
 import Journey from './components/Journey';
 import MemoryGame from './components/MemoryGame';
 import MysteryGift from './components/MysteryGift';
+import SecretChest, { TREASURE_STARS } from './components/SecretChest';
 import StarBar from './components/StarBar';
 import { KIDS } from './config/kids';
 import { THEMES } from './config/themes';
@@ -63,6 +64,10 @@ const App: React.FC = () => {
     () => update((p) => (p.candlesBlown ? p : { ...p, stars: p.stars + CANDLE_BONUS, candlesBlown: true })),
     [update],
   );
+  const handleTreasure = useCallback(
+    () => update((p) => (p.surpriseOpened ? p : { ...p, stars: p.stars + TREASURE_STARS, surpriseOpened: true })),
+    [update],
+  );
   const toggleMute = () => {
     setMuted(!muted);
     setMutedState(!muted);
@@ -73,6 +78,16 @@ const App: React.FC = () => {
     setFavicon(isBirthday ? '🎂' : theme.heroEmoji);
   }, [kid, theme, isBirthday]);
 
+  const chest = (
+    <SecretChest
+      key={`${status.seasonKey}-${isBirthday}`}
+      status={status}
+      theme={theme}
+      opened={progress.surpriseOpened}
+      onOpen={handleTreasure}
+    />
+  );
+
   return (
     <div className={`min-h-screen w-full ${theme.pageBg} flex flex-col items-center relative overflow-x-hidden`}>
       <BackgroundDecor emojis={theme.decor} />
@@ -82,7 +97,7 @@ const App: React.FC = () => {
       <main className="relative z-10 w-full max-w-4xl px-4 pt-4 pb-10 flex flex-col items-center gap-6 pointer-events-none">
         {isTimeTravel && (
           <div className="pointer-events-auto rounded-full bg-amber-100 border-2 border-amber-300 px-4 py-1.5 text-sm font-semibold text-amber-800">
-            🕰️ Preview mode: pretending it's {now.toDateString()} ·{' '}
+            🕰️ Preview of {now.toDateString()} (nothing is saved) ·{' '}
             <a className="underline" href={window.location.pathname}>
               back to today
             </a>
@@ -126,6 +141,8 @@ const App: React.FC = () => {
           </p>
         </header>
 
+        {/* The secret chest: first thing on the birthday (golden key!), under the countdown other days. */}
+        {isBirthday && chest}
         {isBirthday ? (
           <BirthdayCelebration
             key={status.seasonKey}
@@ -140,6 +157,7 @@ const App: React.FC = () => {
             <Journey status={status} theme={theme} />
           </Card>
         )}
+        {!isBirthday && chest}
 
         <div className="w-full grid gap-6 md:grid-cols-2">
           <DailySurprise key={kid.id} theme={theme} progress={progress} update={update} now={now} isBirthday={isBirthday} />
