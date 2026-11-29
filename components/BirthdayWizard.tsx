@@ -1,53 +1,78 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import type { Kid } from '../config/kids';
+import type { Theme } from '../config/themes';
 import { generateBirthdayStory } from '../services/geminiService';
-import { LoadingState } from '../types';
+import Card from './Card';
 
 interface Props {
-  name: string;
-  age: number;
+  kid: Kid;
+  age?: number;
+  theme: Theme;
 }
 
-const BirthdayWizard: React.FC<Props> = ({ name, age }) => {
-  const [story, setStory] = useState<string>('');
-  const [loading, setLoading] = useState<LoadingState>(LoadingState.IDLE);
+const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+/** Read the story out loud (without trying to pronounce the emoji). */
+function speak(text: string) {
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}|️|‍/gu, ''));
+  utterance.rate = 0.95;
+  utterance.pitch = 1.15;
+  window.speechSynthesis.speak(utterance);
+}
+
+const BirthdayWizard: React.FC<Props> = ({ kid, age, theme }) => {
+  const [story, setStory] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => () => {
+    if (canSpeak) window.speechSynthesis.cancel();
+  }, []);
 
   const handleGenerateStory = async () => {
-    setLoading(LoadingState.LOADING);
-    const result = await generateBirthdayStory(name, age);
-    setStory(result);
-    setLoading(LoadingState.SUCCESS);
+    setLoading(true);
+    if (canSpeak) window.speechSynthesis.cancel();
+    setStory(await generateBirthdayStory(kid, theme, age));
+    setLoading(false);
   };
 
   return (
-    <div className="relative z-10 w-full max-w-2xl mx-auto mt-8 bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-yellow-300">
+    <Card theme={theme} className="max-w-2xl">
       <div className="text-center mb-6">
-        <h2 className="text-2xl sm:text-3xl font-bold text-purple-600 mb-2">✨ The Birthday Wizard ✨</h2>
-        <p className="text-gray-600">Ask the wizard for a special story about <b>{name}</b>!</p>
+        <h2 className={`text-2xl sm:text-3xl font-bold mb-2 ${theme.heading}`}>{theme.wizardTitle}</h2>
+        <p className={theme.mutedText}>
+          {theme.wizardIntro} <b>{kid.name}</b>!
+        </p>
       </div>
 
-      <div className="flex justify-center mb-6">
+      <div className="flex flex-wrap justify-center gap-3 mb-6">
         <button
+          type="button"
           onClick={handleGenerateStory}
-          disabled={loading === LoadingState.LOADING}
-          className={`
-            px-8 py-3 rounded-full font-bold text-white text-lg shadow-lg transform transition-all
-            ${loading === LoadingState.LOADING 
-              ? 'bg-gray-400 cursor-not-allowed' 
-              : 'bg-gradient-to-r from-purple-500 to-pink-500 hover:scale-105 hover:from-purple-600 hover:to-pink-600 active:scale-95'}
-          `}
+          disabled={loading}
+          className={`px-8 py-3 rounded-full font-bold text-white text-lg shadow-lg transition-all ${
+            loading ? 'bg-gray-400 cursor-not-allowed' : `${theme.button} hover:scale-105 active:scale-95`
+          }`}
         >
-          {loading === LoadingState.LOADING ? 'Summoning Magic... 🪄' : 'Tell Me a Story! 📖'}
+          {loading ? 'Summoning magic… 🪄' : story ? 'Another story! 📖' : 'Tell me a story! 📖'}
         </button>
+        {story && canSpeak && (
+          <button
+            type="button"
+            onClick={() => speak(story)}
+            className="px-6 py-3 rounded-full font-bold text-gray-700 bg-white text-lg shadow-lg hover:scale-105 active:scale-95 transition-all"
+          >
+            🔊 Read it to me
+          </button>
+        )}
       </div>
 
       {story && (
-        <div className="bg-yellow-50 rounded-xl p-6 border-2 border-dashed border-yellow-300 max-h-60 overflow-y-auto story-scroll text-left">
-          <p className="text-lg text-gray-800 leading-relaxed font-medium whitespace-pre-wrap">
-            {story}
-          </p>
+        <div className="bg-yellow-50 rounded-xl p-6 border-2 border-dashed border-yellow-300 max-h-72 overflow-y-auto story-scroll text-left">
+          <p className="text-lg text-gray-800 leading-relaxed font-medium whitespace-pre-wrap">{story}</p>
         </div>
       )}
-    </div>
+    </Card>
   );
 };
 
