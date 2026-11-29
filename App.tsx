@@ -20,6 +20,7 @@ import { THEMES } from './config/themes';
 import { useKidProgress } from './hooks/useKidProgress';
 import { useNow } from './hooks/useNow';
 import { isTimeTravel } from './utils/clock';
+import { ANDROID_APP_URL, isNativeApp } from './utils/native';
 import { kidFromUrl } from './utils/route';
 import { formatBirthday, getStatuses, startOfDay } from './utils/dates';
 import { isMuted, setMuted } from './utils/sound';
@@ -235,6 +236,14 @@ const App: React.FC = () => {
 
       <footer className={`relative z-10 mt-auto pb-8 text-sm font-medium ${theme.mutedText}`}>
         <p>Made with ❤️ for {KIDS.map((k) => k.name).join(' & ')} 🎂</p>
+        {!isNativeApp && (
+          <p className="mt-2 text-center text-xs">
+            Parents:{' '}
+            <a className="underline" href={ANDROID_APP_URL}>
+              📲 get the Android app
+            </a>
+          </p>
+        )}
       </footer>
     </div>
   );

@@ -3,6 +3,7 @@ import { PALETTE, PICTURES } from '../config/coloring';
 import type { Theme } from '../config/themes';
 import type { KidProgress, UpdateProgress } from '../hooks/useKidProgress';
 import { fireConfetti } from '../utils/confetti';
+import { isNativeApp } from '../utils/native';
 import { sfx } from '../utils/sound';
 import { say } from '../utils/speech';
 import Card from './Card';
@@ -66,7 +67,7 @@ const ColoringBook: React.FC<Props> = ({ theme, kidName, age, coloring, done, up
     setCelebrate(null);
   };
 
-  /** Turns the picture into a PNG, then shares it (phones) or downloads it. */
+  /** Turns the picture into a PNG, then shares it (phones and the Android app) or downloads it. */
   const save = async () => {
     const svg = svgRef.current;
     if (!svg || saving) return;
@@ -97,9 +98,25 @@ const ColoringBook: React.FC<Props> = ({ theme, kidName, age, coloring, done, up
       ctx.textAlign = 'center';
       ctx.fillText(`Coloured by ${kidName} ❤️`, canvas.width / 2, canvas.height - 32);
 
+      const fileName = `${kidName}-${picture.id}.png`;
+      if (isNativeApp) {
+        // The app's web view can't download files: save it, then open Android's share sheet.
+        const [{ Filesystem, Directory }, { Share }] = await Promise.all([
+          import('@capacitor/filesystem'),
+          import('@capacitor/share'),
+        ]);
+        const { uri } = await Filesystem.writeFile({
+          path: fileName,
+          data: canvas.toDataURL('image/png').split(',')[1],
+          directory: Directory.Cache,
+        });
+        await Share.share({ title: `${kidName}'s colouring`, files: [uri] });
+        return;
+      }
+
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) return;
-      const file = new File([blob], `${kidName}-${picture.id}.png`, { type: 'image/png' });
+      const file = new File([blob], fileName, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: `${kidName}'s colouring` });
       } else {

@@ -61,6 +61,18 @@ Add `?date=` to the URL to test without waiting:
 
 Previews start a fresh game and save nothing, so peeking never opens the real chest or uses up a sticker.
 
+## 📲 Android app
+
+The same app is also an Android app: it carries the whole site inside it, so it works **offline and without a browser**. That makes it ideal for a kid's tablet with the browser turned off.
+
+**Download:** https://github.com/kprsnt2/bdaynanu/releases/download/android-latest/BirthdayBash.apk
+
+- **Automatic builds:** GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) rebuilds the APK on every update to `main` and replaces the file at that link. To update the tablet, install the new APK over the old one; stars and stickers are kept.
+- **Phone features:** inside the app, the tablet's own text-to-speech reads things aloud, the microphone works for "Blow for real!", and "Save picture" opens Android's share sheet.
+- **Choosing a kid:** the app shows whoever's birthday is next. There's no address bar, so `/nanu` and `/boochi` aren't available in the app.
+- **Signing key:** `android/app/birthday-bash.keystore` is committed on purpose so every build can update the last one. It is fine for installing from GitHub. For a Google Play release, sign with a private upload key instead.
+- **Building it yourself:** run `npm run android`, then open the `android/` folder in Android Studio.
+
 ## Run locally
 
 **Prerequisites:** Node.js
