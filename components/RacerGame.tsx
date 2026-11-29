@@ -4,6 +4,7 @@ import type { Theme } from '../config/themes';
 import { fireConfetti } from '../utils/confetti';
 import { sfx } from '../utils/sound';
 import { say } from '../utils/speech';
+import { drawRaceCar, drawTrain } from '../utils/sprites';
 import Card from './Card';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 
 const LANES = 3;
 const HEIGHT = 440;
-const PLAYER_FROM_BOTTOM = 64;
+const PLAYER_FROM_BOTTOM = 76;
 /** Stars a single run can earn, so the level ladder still means something. */
 const MAX_STARS_PER_RUN = 40;
 
@@ -127,14 +128,16 @@ function draw(
     ctx.fillText(item.emoji, laneW * (item.lane + 0.5), item.y);
   }
 
-  // The player's vehicle, drawn upright so it's easy to recognise; it blinks after a crash.
+  // The player's vehicle, pointing up the road. It leans into lane changes, wobbles on a
+  // bump and blinks after a crash.
   const blink = s.safeFor > 0 && Math.floor(s.safeFor * 10) % 2 === 0;
   if (!blink) {
+    const lean = ((laneW * (s.lane + 0.5) - s.x) / laneW) * 0.45;
     ctx.save();
     ctx.translate(s.x, HEIGHT - PLAYER_FROM_BOTTOM);
-    ctx.rotate(Math.sin(s.wobble * 30) * s.wobble * 0.6);
-    ctx.font = `48px ${EMOJI_FONT}`;
-    ctx.fillText(theme.racer.vehicle, 0, 0);
+    ctx.rotate(lean + Math.sin(s.wobble * 30) * s.wobble * 0.6);
+    if (r.sprite === 'train') drawTrain(ctx, s.elapsed);
+    else drawRaceCar(ctx);
     ctx.restore();
   }
 

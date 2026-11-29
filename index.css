@@ -244,6 +244,18 @@ body {
 }
 .toy-pop { animation: toyPop 0.8s ease-out; }
 
+/* While two boxes swap, one hops over the top and the other ducks under it */
+@keyframes swapArcUp {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-28px) scale(1.05); }
+}
+@keyframes swapArcDown {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(8px) scale(0.95); }
+}
+.swap-arc-up { animation: swapArcUp ease-in-out; }
+.swap-arc-down { animation: swapArcDown ease-in-out; }
+
 /* ---------- Story box scrollbar ---------- */
 .story-scroll::-webkit-scrollbar { width: 8px; }
 .story-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
