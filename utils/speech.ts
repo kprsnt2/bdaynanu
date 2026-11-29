@@ -15,6 +15,17 @@ export function say(text: string, force = false) {
   window.speechSynthesis.speak(utterance);
 }
 
+/**
+ * Phones only allow speech that a tap started. Call this during a tap when something will
+ * be read aloud a little later (e.g. after an animation), so it isn't silently blocked.
+ */
+export function primeSpeech() {
+  if (!canSpeak) return;
+  const silent = new SpeechSynthesisUtterance(' ');
+  silent.volume = 0;
+  window.speechSynthesis.speak(silent);
+}
+
 export const stopSpeaking = () => {
   if (canSpeak) window.speechSynthesis.cancel();
 };

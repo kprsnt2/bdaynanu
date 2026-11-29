@@ -72,6 +72,22 @@ export const sfx = {
   giggle: () => arpeggio([880, 1175, 988, 1319, 1175, 1568], 0.07, 0.1, { type: 'triangle', volume: 0.16 }),
   crash: () => play((ac, t) => note(ac, 220, t, 0.35, { type: 'sawtooth', slideTo: 55, volume: 0.12 })),
   swoosh: () => play((ac, t) => note(ac, 300, t, 0.18, { slideTo: 700, volume: 0.05 })),
+  /** Fire truck "nee-naw". */
+  siren: () => arpeggio([880, 660, 880, 660], 0.28, 0.26, { type: 'triangle', volume: 0.08 }),
+  spray: () =>
+    play((ac, t) => {
+      const src = ac.createBufferSource();
+      src.buffer = noiseBuffer(ac);
+      const filter = ac.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 2500;
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0.22, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      src.connect(filter).connect(gain).connect(ac.destination);
+      src.start(t);
+      src.stop(t + 0.4);
+    }),
   knock: () => arpeggio([170, 150], 0.14, 0.09, { type: 'triangle', volume: 0.3 }),
   unlock: () => arpeggio([1400, 900, 1800], 0.09, 0.06, { type: 'square', volume: 0.07 }),
   whistle: () => play((ac, t) => note(ac, 500, t, 0.7, { slideTo: 1500, volume: 0.03 })),

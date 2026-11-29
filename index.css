@@ -256,6 +256,20 @@ body {
 .swap-arc-up { animation: swapArcUp ease-in-out; }
 .swap-arc-down { animation: swapArcDown ease-in-out; }
 
+/* ---------- Fire rescue ---------- */
+@keyframes fireFlicker {
+  from { transform: scale(1, 1) rotate(-4deg); }
+  to { transform: scale(1.1, 0.9) rotate(4deg); }
+}
+.fire-flicker { animation: fireFlicker 0.35s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+
+/* A splash of water flying from the fire truck to the building (--dx/--dy set per spray) */
+@keyframes sprayFly {
+  from { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3); opacity: 0.85; }
+}
+.spray-fly { animation: sprayFly 0.4s ease-out forwards; }
+
 /* ---------- Story box scrollbar ---------- */
 .story-scroll::-webkit-scrollbar { width: 8px; }
 .story-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
@@ -263,5 +277,5 @@ body {
 .story-scroll::-webkit-scrollbar-thumb:hover { background: #555; }
 
 @media (prefers-reduced-motion: reduce) {
-  .decor-drift, .hero-bounce, .balloon-sway, .wiggle, .chest-rays, .key-bounce { animation: none; }
+  .decor-drift, .hero-bounce, .balloon-sway, .wiggle, .chest-rays, .key-bounce, .fire-flicker { animation: none; }
 }

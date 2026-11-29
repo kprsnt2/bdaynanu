@@ -29,6 +29,11 @@ export interface Kid {
     from: string;
     /** Optional photo: put the file in a `public/` folder and write e.g. '/photos/boochi.jpg'. */
     photo?: string;
+    /**
+     * Optional recorded voice message, played when the letter appears (instead of the
+     * computer voice). Put the file in `public/voices/` and write e.g. '/voices/boochi.m4a'.
+     */
+    voice?: string;
   };
 }
 
