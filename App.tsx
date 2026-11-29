@@ -144,7 +144,7 @@ const App: React.FC = () => {
 
         <div className="w-full grid gap-6 md:grid-cols-2">
           <DailySurprise key={kid.id} theme={theme} progress={progress} update={update} now={now} isBirthday={isBirthday} />
-          <MemoryGame key={kid.id} theme={theme} best={progress.bestMemoryMoves} onWin={handleMemoryWin} />
+          <MemoryGame key={kid.id} theme={theme} pairs={kid.memoryPairs} best={progress.bestMemoryMoves} onWin={handleMemoryWin} />
         </div>
 
         <MysteryGift key={`gift-${kid.id}`} kid={kid} theme={theme} />

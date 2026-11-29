@@ -15,6 +15,8 @@ export interface Kid {
   birthYear?: number;
   /** Fed to the AI story + mystery gift so they match what the kid is into. */
   loves: string;
+  /** Memory Match size: 3 pairs suits toddlers, 6 pairs for bigger kids. */
+  memoryPairs: number;
 }
 
 /**
@@ -29,8 +31,9 @@ export const KIDS: Kid[] = [
     theme: 'girl',
     birthMonth: 12,
     birthDay: 22,
-    // birthYear: 20XX, // ← add Boochi's birth year to show "Turning N" and the right number of candles
-    loves: 'unicorns, butterflies, rainbows, fairies and princess castles',
+    birthYear: 2023,
+    loves: 'fire trucks, choo-choo trains, and soft cuddly toys like teddy bears and bunnies',
+    memoryPairs: 3,
   },
   {
     id: 'nanu',
@@ -40,6 +43,7 @@ export const KIDS: Kid[] = [
     birthMonth: 3,
     birthDay: 25,
     birthYear: 2019,
-    loves: 'cars, trains, trucks, planes and rockets',
+    loves: 'cars, racing cars, trains, bullet trains and fire trucks',
+    memoryPairs: 6,
   },
 ];

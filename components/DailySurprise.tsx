@@ -4,6 +4,7 @@ import type { KidProgress, UpdateProgress } from '../hooks/useKidProgress';
 import { fireConfetti } from '../utils/confetti';
 import { addDays, dateKey } from '../utils/dates';
 import { sfx } from '../utils/sound';
+import { say } from '../utils/speech';
 import Card from './Card';
 
 interface Props {
@@ -70,6 +71,7 @@ const DailySurprise: React.FC<Props> = ({ theme, progress, update, now, isBirthd
       setReveal({ sticker, stars, isNew, streak });
       setPhase('revealed');
       sfx.chime();
+      say(isNew ? `You got a ${sticker.name}!` : `Another ${sticker.name}! Bonus stars!`);
       fireConfetti({ colors: theme.confettiColors, count: 100 });
     }, 1000);
   };

@@ -20,7 +20,7 @@ const MILESTONES = [
 const Journey: React.FC<Props> = ({ status, theme }) => {
   const { kid, journey, sleeps, turningAge } = status;
   const pct = Math.round(journey * 100);
-  // Hero travels 6% → 82% of the track; the finish line keeps the right end to itself.
+  // The ride travels 6% → 82% of the track; the finish line keeps the right end to itself.
   const heroLeft = 6 + journey * 76;
   const nextBadge = MILESTONES.find((m) => sleeps > m.days);
   const goal = turningAge ? `turning ${turningAge}` : 'the big day';
@@ -36,7 +36,11 @@ const Journey: React.FC<Props> = ({ status, theme }) => {
 
       <div className={`relative mt-2 h-12 rounded-full shadow-inner ${theme.track}`}>
         <div className={`absolute inset-y-0 left-0 rounded-full ${theme.trackFill}`} style={{ width: `${pct}%` }} />
-        {theme.roadLine && <div className="absolute left-4 right-12 top-1/2 border-t-[3px] border-dashed border-white/80" />}
+        {theme.trackStyle === 'road' ? (
+          <div className="absolute left-4 right-12 top-1/2 border-t-[3px] border-dashed border-white/80" />
+        ) : (
+          <div className="absolute left-4 right-12 inset-y-0 rail-track" />
+        )}
         <span
           className="absolute top-1/2 text-4xl transition-all duration-700"
           style={{ left: `${heroLeft}%`, transform: 'translate(-50%, -55%)' }}
@@ -45,7 +49,7 @@ const Journey: React.FC<Props> = ({ status, theme }) => {
           {/* Mirrored so the hero faces the finish line on the right. */}
           <span className="inline-block hero-bounce">
             <span className="inline-block" style={{ transform: 'scaleX(-1)' }}>
-              {theme.heroEmoji}
+              {theme.rideEmoji}
             </span>
           </span>
         </span>

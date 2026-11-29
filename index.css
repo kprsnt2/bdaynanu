@@ -132,6 +132,19 @@ body {
 }
 .smoke { animation: smoke 1.2s ease-out forwards; }
 
+/* Train rails + sleepers for the choo-choo journey track */
+.rail-track {
+  --rail: rgba(126, 34, 206, 0.45);
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 10px), var(--rail) calc(50% - 10px), var(--rail) calc(50% - 7px),
+      transparent calc(50% - 7px), transparent calc(50% + 7px), var(--rail) calc(50% + 7px),
+      var(--rail) calc(50% + 10px), transparent calc(50% + 10px)
+    ),
+    repeating-linear-gradient(90deg, rgba(126, 34, 206, 0.25) 0 5px, transparent 5px 16px) 0 50% / 100% 28px no-repeat;
+}
+
 .candle-stripes {
   background: repeating-linear-gradient(45deg, #fff 0 5px, #f87171 5px 10px);
 }

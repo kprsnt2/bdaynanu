@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { Kid } from '../config/kids';
 import type { Theme } from '../config/themes';
 import { generateBirthdayStory } from '../services/geminiService';
+import { canSpeak, say, stopSpeaking } from '../utils/speech';
 import Card from './Card';
 
 interface Props {
@@ -10,28 +11,15 @@ interface Props {
   theme: Theme;
 }
 
-const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
-
-/** Read the story out loud (without trying to pronounce the emoji). */
-function speak(text: string) {
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}|️|‍/gu, ''));
-  utterance.rate = 0.95;
-  utterance.pitch = 1.15;
-  window.speechSynthesis.speak(utterance);
-}
-
 const BirthdayWizard: React.FC<Props> = ({ kid, age, theme }) => {
   const [story, setStory] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => () => {
-    if (canSpeak) window.speechSynthesis.cancel();
-  }, []);
+  useEffect(() => stopSpeaking, []);
 
   const handleGenerateStory = async () => {
     setLoading(true);
-    if (canSpeak) window.speechSynthesis.cancel();
+    stopSpeaking();
     setStory(await generateBirthdayStory(kid, theme, age));
     setLoading(false);
   };
@@ -59,7 +47,7 @@ const BirthdayWizard: React.FC<Props> = ({ kid, age, theme }) => {
         {story && canSpeak && (
           <button
             type="button"
-            onClick={() => speak(story)}
+            onClick={() => say(story, true)}
             className="px-6 py-3 rounded-full font-bold text-gray-700 bg-white text-lg shadow-lg hover:scale-105 active:scale-95 transition-all"
           >
             🔊 Read it to me

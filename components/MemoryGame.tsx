@@ -6,6 +6,8 @@ import Card from './Card';
 
 interface Props {
   theme: Theme;
+  /** 3 for toddlers, 6 for bigger kids. */
+  pairs: number;
   best: number | null;
   onWin: (moves: number, stars: number) => void;
 }
@@ -14,8 +16,6 @@ interface CardFace {
   key: number;
   emoji: string;
 }
-
-const PAIRS = 6;
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -26,14 +26,14 @@ function shuffle<T>(items: T[]): T[] {
   return a;
 }
 
-const newDeck = (icons: string[]): CardFace[] =>
-  shuffle(shuffle(icons).slice(0, PAIRS).flatMap((emoji) => [emoji, emoji])).map((emoji, key) => ({ key, emoji }));
+const newDeck = (icons: string[], pairs: number): CardFace[] =>
+  shuffle(shuffle(icons).slice(0, pairs).flatMap((emoji) => [emoji, emoji])).map((emoji, key) => ({ key, emoji }));
 
-/** Fewer moves → more stars. A perfect game (6 moves) earns 25. */
-const starsFor = (moves: number) => 15 + Math.max(0, 16 - moves);
+/** Fewer moves → more stars. A perfect game (one move per pair) always earns 25. */
+const starsFor = (moves: number, pairs: number) => 15 + Math.max(0, pairs + 10 - moves);
 
-const MemoryGame: React.FC<Props> = ({ theme, best, onWin }) => {
-  const [deck, setDeck] = useState(() => newDeck(theme.memoryIcons));
+const MemoryGame: React.FC<Props> = ({ theme, pairs, best, onWin }) => {
+  const [deck, setDeck] = useState(() => newDeck(theme.memoryIcons, pairs));
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<Set<string>>(() => new Set());
   const [moves, setMoves] = useState(0);
@@ -66,12 +66,12 @@ const MemoryGame: React.FC<Props> = ({ theme, best, onWin }) => {
     const nowMatched = new Set(matched).add(card.emoji);
     setMatched(nowMatched);
     setFlipped([]);
-    if (nowMatched.size < PAIRS) {
+    if (nowMatched.size < pairs) {
       sfx.match();
       return;
     }
 
-    const stars = starsFor(totalMoves);
+    const stars = starsFor(totalMoves, pairs);
     setEarned(stars);
     onWin(totalMoves, stars);
     sfx.win();
@@ -80,7 +80,7 @@ const MemoryGame: React.FC<Props> = ({ theme, best, onWin }) => {
 
   const restart = () => {
     window.clearTimeout(timer.current);
-    setDeck(newDeck(theme.memoryIcons));
+    setDeck(newDeck(theme.memoryIcons, pairs));
     setFlipped([]);
     setMatched(new Set());
     setMoves(0);
@@ -96,7 +96,7 @@ const MemoryGame: React.FC<Props> = ({ theme, best, onWin }) => {
         <span>Best: {best ?? '—'}</span>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-4 mx-auto w-full max-w-xs">
+      <div className={`grid gap-2 sm:gap-3 mt-4 mx-auto w-full ${pairs <= 3 ? 'grid-cols-3 max-w-[16rem]' : 'grid-cols-4 max-w-xs'}`}>
         {deck.map((card, i) => {
           const isOpen = flipped.includes(i) || matched.has(card.emoji);
           return (
@@ -112,7 +112,7 @@ const MemoryGame: React.FC<Props> = ({ theme, best, onWin }) => {
                   ?
                 </span>
                 <span
-                  className={`flip-face flip-front rounded-xl shadow-md flex items-center justify-center text-3xl sm:text-4xl bg-white border-2 ${
+                  className={`flip-face flip-front rounded-xl shadow-md flex items-center justify-center ${pairs <= 3 ? 'text-5xl' : 'text-3xl sm:text-4xl'} bg-white border-2 ${
                     matched.has(card.emoji) ? 'border-emerald-400' : 'border-white'
                   }`}
                 >
