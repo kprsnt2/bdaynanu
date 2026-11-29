@@ -17,6 +17,14 @@ export interface Kid {
   loves: string;
   /** Memory Match size: 3 pairs suits toddlers, 6 pairs for bigger kids. */
   memoryPairs: number;
+  /** The secret treasure chest: locked until the birthday, then it opens with fireworks to show this letter. */
+  surprise: {
+    /** {name} and {age} are filled in automatically, so the letter stays right every year. */
+    message: string;
+    from: string;
+    /** Optional photo: put the file in a `public/` folder and write e.g. '/photos/boochi.jpg'. */
+    photo?: string;
+  };
 }
 
 /**
@@ -34,6 +42,14 @@ export const KIDS: Kid[] = [
     birthYear: 2023,
     loves: 'fire trucks, choo-choo trains, and soft cuddly toys like teddy bears and bunnies',
     memoryPairs: 3,
+    surprise: {
+      message:
+        'Happy birthday, our little sunshine! 🌞 You are {age} today! 🎉\n\n' +
+        'You fill our home with giggles, big cuddles and choo-choo trains. ' +
+        'Thank you for being the sweetest, cuddliest girl in the whole wide world.\n\n' +
+        'We love you to the moon and back — and all the way around again! 🚂💖',
+      from: 'Mom & Dad',
+    },
   },
   {
     id: 'nanu',
@@ -45,5 +61,13 @@ export const KIDS: Kid[] = [
     birthYear: 2019,
     loves: 'cars, racing cars, trains, bullet trains and fire trucks',
     memoryPairs: 6,
+    surprise: {
+      message:
+        'Happy birthday, champion! 🏆 You are {age} today! 🎉\n\n' +
+        'You are brave, kind, clever and super fast — just like your favourite racing cars and bullet trains. ' +
+        'Every day with you is an adventure.\n\n' +
+        'Keep dreaming big, keep zooming ahead, and never forget how much we love you! 🏎️💙',
+      from: 'Mom & Dad',
+    },
   },
 ];

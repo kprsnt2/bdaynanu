@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { isTimeTravel } from '../utils/clock';
 
 export interface KidProgress {
   stars: number;
@@ -11,6 +12,8 @@ export interface KidProgress {
   bestMemoryMoves: number | null;
   memoryWins: number;
   candlesBlown: boolean;
+  /** The secret treasure chest has been opened this birthday. */
+  surpriseOpened: boolean;
 }
 
 const EMPTY: KidProgress = {
@@ -22,11 +25,16 @@ const EMPTY: KidProgress = {
   bestMemoryMoves: null,
   memoryWins: 0,
   candlesBlown: false,
+  surpriseOpened: false,
 };
 
 const STORAGE_PREFIX = 'bday-bash:';
 
+// A `?date=` preview plays with a fresh, unsaved game, so peeking at the birthday
+// (e.g. opening the secret chest) never spoils the real day.
+
 function load(key: string): KidProgress {
+  if (isTimeTravel) return { ...EMPTY };
   try {
     const raw = window.localStorage.getItem(STORAGE_PREFIX + key);
     if (raw) return { ...EMPTY, ...JSON.parse(raw) };
@@ -37,6 +45,7 @@ function load(key: string): KidProgress {
 }
 
 function save(key: string, progress: KidProgress) {
+  if (isTimeTravel) return;
   try {
     window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(progress));
   } catch {

@@ -154,6 +154,79 @@ body {
   mask: radial-gradient(circle at 10px 100%, transparent 7px, #000 7.5px) 0 0 / 20px 100%;
 }
 
+/* ---------- Secret treasure chest ---------- */
+.chest-lid {
+  transform-box: view-box;
+  transform-origin: 20px 80px;
+  transition: transform 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.chest-open .chest-lid { transform: rotate(-32deg) translate(-4px, -14px); }
+
+.chest-lock { transition: transform 0.6s ease-in, opacity 0.6s ease-in; transform-box: view-box; transform-origin: 100px 87px; }
+.chest-open .chest-lock { transform: translateY(40px) rotate(35deg); opacity: 0; }
+
+@keyframes shine { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.chest-shine { animation: shine 1.6s ease-in-out infinite; }
+
+@keyframes chestGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.5)); }
+  50% { filter: drop-shadow(0 0 22px rgba(251, 191, 36, 1)); }
+}
+.chest-glow { animation: chestGlow 1.4s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes raysIn { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+.chest-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.55) 0 9deg, transparent 9deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%);
+  mask: radial-gradient(circle, #000 25%, transparent 68%);
+  animation: raysIn 0.8s ease-out both, spin 14s linear infinite;
+}
+
+@keyframes keyBounce {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-14px) rotate(12deg); }
+}
+.key-bounce { animation: keyBounce 0.9s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9)); }
+
+@keyframes keyInsert {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  70% { transform: translate(-88px, 72px) rotate(-90deg) scale(0.6); opacity: 1; }
+  100% { transform: translate(-88px, 72px) rotate(-180deg) scale(0.6); opacity: 0; }
+}
+.key-insert { animation: keyInsert 0.9s ease-in forwards; pointer-events: none; }
+
+@keyframes shakeOnce {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-6deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(4deg); }
+}
+.shake-once { animation: shakeOnce 0.45s ease-in-out; }
+
+/* The lights dim for the fireworks show */
+@keyframes nightFade {
+  0% { opacity: 0; }
+  10%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.night-sky {
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 55%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 10% 75%, #fff, transparent),
+    radial-gradient(ellipse at bottom, rgba(49, 46, 129, 0.95) 0%, rgba(11, 16, 38, 0.95) 70%);
+  animation: nightFade 6s ease forwards;
+}
+
+.letter-paper {
+  background: #fffbeb repeating-linear-gradient(to bottom, transparent 0 35px, rgba(217, 119, 6, 0.14) 35px 36px);
+}
+.font-hand { font-family: 'Patrick Hand', 'Fredoka', cursive; }
+
 /* ---------- Story box scrollbar ---------- */
 .story-scroll::-webkit-scrollbar { width: 8px; }
 .story-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
@@ -161,5 +234,5 @@ body {
 .story-scroll::-webkit-scrollbar-thumb:hover { background: #555; }
 
 @media (prefers-reduced-motion: reduce) {
-  .decor-drift, .hero-bounce, .balloon-sway, .wiggle { animation: none; }
+  .decor-drift, .hero-bounce, .balloon-sway, .wiggle, .chest-rays, .key-bounce { animation: none; }
 }

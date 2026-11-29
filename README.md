@@ -19,6 +19,7 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
 
 ## What's in it
 
+- **🗝️ Secret Treasure Chest**: the big surprise. It stays locked until the birthday, and tapping it only gets a "Not yet! 🤫". Secret hints unlock at 30, 14, 7, 3 and 1 sleeps to go. On the birthday a golden key appears: unlocking the chest dims the lights for a fireworks show, then the chest opens to a handwritten-style letter from the family (read aloud, +100 ⭐).
 - **Countdown** with "sleeps to go", hype messages, and a journey track from last birthday to the next one.
 - **Milestone badges** that unlock at 100 / 50 / 30 / 14 / 7 / 1 days to go.
 - **Stars ⭐ and levels**, with 10 level titles per theme (Little Driver → Speed Legend, Little Cuddle Bug → Queen of Cuddles) and a level-up celebration.
@@ -31,15 +32,17 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
 
 ## Customize
 
-Edit [`config/kids.ts`](config/kids.ts) to change names, birthdays, birth years, what each kid loves, and the memory game size. Colours, stickers and level names are in [`config/themes.ts`](config/themes.ts).
+Edit [`config/kids.ts`](config/kids.ts) to change names, birthdays, birth years, what each kid loves, the memory game size, and the **secret letter** in each kid's `surprise` (`{name}` and `{age}` fill in automatically). To add a photo to the letter, put it in a `public/` folder (for example `public/photos/boochi.jpg`) and set `photo: '/photos/boochi.jpg'`. Colours, stickers and level names are in [`config/themes.ts`](config/themes.ts).
 
 ## Preview any date
 
 Add `?date=` to the URL to test without waiting:
 
-- `?date=2026-12-22` shows Boochi's birthday party
+- `?date=2026-12-22` shows Boochi's birthday party (try the golden key!)
 - `?date=2026-12-23` shows Nanu's countdown
 - `?date=2026-12-21T23:59:50` lets you watch the midnight switch
+
+Previews start a fresh game and save nothing, so peeking never opens the real chest or uses up a sticker.
 
 ## Run locally
 
