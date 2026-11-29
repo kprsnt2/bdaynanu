@@ -26,7 +26,8 @@ These links work on Vercel because of the rewrite rule in [`vercel.json`](vercel
 - **Daily surprise box**: one per day. It gives a sticker for the 24-sticker book (the sticker's name is read aloud), bonus stars for streaks, and a secret 🎂 sticker that only appears on the birthday.
 - **Balloon popping**: +1 ⭐ each, and the rare golden balloons are worth +5.
 - **Memory match**: 3 pairs with big cards for toddler Boochi, 6 pairs for Nanu. Fewer moves earn more stars.
-- **Birthday mode**: confetti, a cake with one candle per year to tap out (+50 ⭐), and a "Happy Birthday" tune.
+- **Birthday mode**: confetti, a cake with one candle per year (+50 ⭐ when they're all out), and a "Happy Birthday" tune.
+- **🎤 Blow out the candles for real**: on the birthday, tap "Blow for real!" and blow at the phone. The flames bend and go out one by one while a meter shows how hard you're blowing. It only reacts to the rushing noise of a blow, so singing, talking, music and claps don't put candles out. The sound is analysed on the phone only (nothing is recorded or sent), the mic turns off once the candles are out, and tapping the flames always still works. If a real phone is too sensitive or not sensitive enough, adjust the two numbers at the top of [`utils/blow.ts`](utils/blow.ts).
 - **Mystery gift and birthday story**: written by Gemini when an API key is set, with built-in ones otherwise. Stories can be read aloud.
 - Synthesized sound effects with a mute button. Progress is saved per kid per birthday in the browser.
 
